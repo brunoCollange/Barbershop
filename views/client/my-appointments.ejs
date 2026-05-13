@@ -1,0 +1,111 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/navbar') %>
+
+<!-- CANCEL MODAL -->
+<div id="cancel-modal" style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;">
+  <div id="modal-backdrop" style="position:absolute;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(2px);"></div>
+  <div style="position:relative;background:white;border-radius:12px;padding:2.5rem;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);border-top:4px solid #c0392b;text-align:center;">
+    <div style="margin-bottom:1rem;"><i data-lucide="triangle-alert" style="width:3rem;height:3rem;stroke-width:1.5;color:#c0392b;"></i></div>
+    <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);font-size:1.4rem;margin-bottom:.75rem;">Cancelar Agendamento?</h3>
+    <p style="color:#666;font-size:.9rem;line-height:1.6;margin-bottom:2rem;">
+      Tem certeza que deseja cancelar este horário?<br>
+      <strong>Essa ação não pode ser desfeita.</strong>
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;">
+      <button onclick="closeModal()" class="btn btn-dark" style="flex:1;justify-content:center;">
+        Voltar
+      </button>
+      <button onclick="confirmCancel()" class="btn btn-danger" style="flex:1;justify-content:center;">
+        Sim, cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="appointments-page">
+  <div style="margin-bottom:2rem;">
+    <span class="section-label">Área do Cliente</span>
+    <h1 style="font-size:2rem;color:var(--green-dark);">Meus Agendamentos</h1>
+    <p style="color:#666;margin-top:.5rem;">Olá, <strong><%= user.name %></strong>! Aqui estão seus agendamentos.</p>
+  </div>
+
+  <%- include('../partials/flash') %>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+    <p style="color:#888;font-size:.85rem;">Limite: 2 agendamentos ativos por mês.</p>
+    <a href="/agendar" class="btn btn-primary btn-sm">Novo Agendamento</a>
+  </div>
+
+  <% if (!appointments.length) { %>
+    <div style="text-align:center;padding:4rem 2rem;background:white;border-radius:8px;border:1.5px dashed #ddd;">
+      <div style="margin-bottom:1rem;"><i data-lucide="calendar" style="width:3rem;height:3rem;stroke-width:1.5;color:#ccc;"></i></div>
+      <h3 style="color:var(--green-dark);margin-bottom:.5rem;">Nenhum agendamento ainda</h3>
+      <p style="color:#888;font-size:.9rem;margin-bottom:1.5rem;">Agende seu próximo horário com apenas alguns cliques.</p>
+      <a href="/agendar" class="btn btn-primary">Agendar Agora</a>
+    </div>
+  <% } else { %>
+    <% appointments.forEach(a => { %>
+      <%
+        const [y,m,d] = a.date.split('-');
+        const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+        const statusMap = { pending: 'Pendente', confirmed: 'Confirmado', done: 'Concluído', cancelled: 'Cancelado' };
+        const statusClass = { pending: 'status-pending', confirmed: 'status-confirmed', done: 'status-done', cancelled: 'status-cancelled' };
+      %>
+      <div class="appt-card" style="<%= a.status === 'cancelled' ? 'opacity:.6' : '' %>">
+        <div class="appt-date-badge">
+          <div class="day"><%= d %></div>
+          <div class="month"><%= months[parseInt(m)-1] %></div>
+        </div>
+        <div class="appt-info">
+          <h3>Horário Agendado</h3>
+          <p><i data-lucide="clock"></i> <%= a.time %></p>
+          <p style="font-size:.8rem;color:#aaa;margin-top:.25rem;">O tipo de serviço é combinado presencialmente.</p>
+          <div style="margin-top:.6rem;">
+            <span class="appt-status <%= statusClass[a.status] || '' %>"><%= statusMap[a.status] || a.status %></span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;">
+          <% if (a.status === 'pending' || a.status === 'confirmed') { %>
+            <!-- Hidden form, submitted by modal -->
+            <form id="cancel-form-<%= a.id %>" action="/agendamento/<%= a.id %>/cancelar" method="POST" style="display:none;"></form>
+            <button type="button" onclick="openModal(<%= a.id %>)" class="btn btn-danger btn-sm">Cancelar</button>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script>
+  let pendingFormId = null;
+
+  function openModal(appointmentId) {
+    pendingFormId = appointmentId;
+    const modal = document.getElementById('cancel-modal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    pendingFormId = null;
+    document.getElementById('cancel-modal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function confirmCancel() {
+    if (pendingFormId) {
+      document.getElementById('cancel-form-' + pendingFormId).submit();
+    }
+  }
+
+  document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>

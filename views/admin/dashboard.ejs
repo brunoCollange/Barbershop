@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>
+    <%= title %>
+  </title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/lucide.min.js"></script>
+</head>
+
+<body>
+  <%- include('./partials/sidebar') %>
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <h1>Dashboard</h1>
+        <div class="admin-topbar-right">
+          <span><i data-lucide="calendar"></i> <%= new Date().toLocaleDateString('pt-BR', {weekday:'long',day:'numeric',month:'long'}) %></span>
+        </div>
+      </div>
+      <div class="admin-content">
+        <%- include('../partials/flash') %>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Hoje</div>
+              <div class="stat-value">
+                <%= stats.todayCount %>
+              </div>
+              <div class="stat-sub">agendamentos hoje</div>
+            </div>
+            <div class="stat-card gold">
+              <div class="stat-label">Este Mês</div>
+              <div class="stat-value">
+                <%= stats.monthCount %>
+              </div>
+              <div class="stat-sub">agendamentos no mês</div>
+            </div>
+            <div class="stat-card dark">
+              <div class="stat-label">Clientes Cadastrados</div>
+              <div class="stat-value">
+                <%= stats.totalClients %>
+              </div>
+              <div class="stat-sub"><a href="/admin/clientes" style="color:var(--green-light);font-size:.78rem;">ver
+                  todos →</a></div>
+            </div>
+            <div class="stat-card brown">
+              <div class="stat-label">Pendentes</div>
+              <div class="stat-value">
+                <%= stats.pendingCount %>
+              </div>
+              <div class="stat-sub">aguardando confirmação</div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2><i data-lucide="calendar"></i> Agenda de Hoje</h2>
+              <a href="/admin/agendamentos" class="btn btn-outline btn-sm">Ver todos</a>
+            </div>
+            <% if (!todayAppts.length) { %>
+              <div class="admin-card-body" style="text-align:center;padding:3rem;color:#aaa;">
+                <p>Nenhum agendamento para hoje.</p>
+              </div>
+              <% } else { %>
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Horário</th>
+                      <th>Cliente</th>
+                      <th>Status</th>
+                      <th>Telefone</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% todayAppts.forEach(a=> { %>
+                      <% const
+                        badgeMap={pending:'badge-pending',confirmed:'badge-confirmed',done:'badge-done',cancelled:'badge-cancelled'};
+                        const
+                        statusMap={pending:'Pendente',confirmed:'Confirmado',done:'Concluído',cancelled:'Cancelado'}; %>
+                        <tr>
+                          <td><span class="appt-time">
+                              <%= a.time %>
+                            </span></td>
+                          <td>
+                            <span class="client-name">
+                              <%= a.client_name %>
+                            </span><br>
+
+                          </td>
+                          <td><span class="badge <%= badgeMap[a.status] %>">
+                              <%= statusMap[a.status]||a.status %>
+                            </span></td>
+                          <td>
+                            <span class="client-phone">
+                              <% if (a.client_phone) { %>
+                                <a href="https://wa.me/55<%= a.client_phone.replace(/\D/g,'') %>" target="_blank">
+                                  <%= a.client_phone %>
+                                </a>
+                                <% } %>
+                            </span>
+                          </td>
+                        </tr>
+                        <% }) %>
+                  </tbody>
+                </table>
+                <% } %>
+          </div>
+      </div>
+    </div>
+<script>lucide.createIcons({ attrs: { 'stroke-width': '1.5' } });</script>
+</body>
+
+</html>

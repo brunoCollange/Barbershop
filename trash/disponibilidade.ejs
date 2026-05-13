@@ -1,0 +1,102 @@
+<%- include('../partials/admin-header') %>
+<%- include('../partials/flash') %>
+
+<div class="admin-two-col">
+  <!-- Weekly schedule -->
+  <div class="admin-card">
+    <h2>Horários por Dia da Semana</h2>
+    <p class="card-hint">Configure os dias e horários de atendimento.</p>
+
+    <% const dayNames = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado']; %>
+    <% const avByDay = {}; availability.forEach(a => avByDay[a.day_of_week] = a); %>
+
+    <div class="week-schedule">
+      <% for (let dow = 0; dow < 7; dow++) { %>
+      <%  const av = avByDay[dow]; %>
+      <div class="day-row <%= av && av.active ? 'day-active' : 'day-inactive' %>">
+        <div class="day-head">
+          <span class="day-name"><%= dayNames[dow] %></span>
+          <% if (av) { %>
+            <div class="day-actions">
+              <form action="/admin/disponibilidade/<%= av.id %>/toggle" method="POST" style="display:inline">
+                <button type="submit" class="btn-toggle <%= av.active ? 'on' : 'off' %>">
+                  <%= av.active ? 'Ativo' : 'Inativo' %>
+                </button>
+              </form>
+              <form action="/admin/disponibilidade/<%= av.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('Remover horário?')">
+                <button type="submit" class="btn-delete-sm">🗑</button>
+              </form>
+            </div>
+          <% } %>
+        </div>
+        <% if (av) { %>
+          <p class="day-info"><%= av.start_time %> às <%= av.end_time %> · Intervalos de <%= av.slot_duration %>min</p>
+        <% } %>
+        <form action="/admin/disponibilidade" method="POST" class="day-form">
+          <input type="hidden" name="day_of_week" value="<%= dow %>">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Início</label>
+              <input type="time" name="start_time" value="<%= av ? av.start_time : '09:00' %>" required>
+            </div>
+            <div class="form-group">
+              <label>Fim</label>
+              <input type="time" name="end_time" value="<%= av ? av.end_time : '18:00' %>" required>
+            </div>
+            <div class="form-group">
+              <label>Intervalo</label>
+              <select name="slot_duration">
+                <option value="15" <%= av && av.slot_duration==15 ? 'selected':'' %>>15min</option>
+                <option value="30" <%= !av || av.slot_duration==30 ? 'selected':'' %>>30min</option>
+                <option value="45" <%= av && av.slot_duration==45 ? 'selected':'' %>>45min</option>
+                <option value="60" <%= av && av.slot_duration==60 ? 'selected':'' %>>60min</option>
+              </select>
+            </div>
+            <div class="form-group form-group-btn">
+              <label>&nbsp;</label>
+              <button type="submit" class="btn-primary"><%= av ? 'Atualizar' : 'Ativar' %></button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Block dates -->
+  <div class="admin-card">
+    <h2>Bloquear Datas</h2>
+    <p class="card-hint">Bloqueie feriados, férias ou dias sem atendimento.</p>
+
+    <form action="/admin/bloquear-data" method="POST" class="admin-form">
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label>Motivo (opcional)</label>
+        <input type="text" name="reason" placeholder="Ex: Feriado, Férias...">
+      </div>
+      <button type="submit" class="btn-primary">Bloquear Data</button>
+    </form>
+
+    <div class="blocked-list">
+      <h3>Datas Bloqueadas</h3>
+      <% if (!blocked.length) { %>
+        <p class="empty-text">Nenhuma data bloqueada.</p>
+      <% } %>
+      <% blocked.forEach(b => { %>
+        <% const [y,m,d] = b.date.split('-'); %>
+        <div class="blocked-item">
+          <span class="blocked-date"><%= d %>/<%= m %>/<%= y %></span>
+          <span class="blocked-reason"><%= b.reason || '—' %></span>
+          <form action="/admin/bloquear-data/<%= b.id %>/delete" method="POST">
+            <button type="submit" class="btn-delete-sm">✕</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

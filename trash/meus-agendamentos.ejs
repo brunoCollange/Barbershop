@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<main class="page-main">
+  <div class="container">
+    <div class="page-header">
+      <h1>Meus Agendamentos</h1>
+      <a href="/agendar" class="btn-primary">+ Novo Agendamento</a>
+    </div>
+    <%- include('../partials/flash') %>
+
+    <% if (!appts.length) { %>
+    <div class="empty-state">
+      <div class="empty-icon">📅</div>
+      <h2>Nenhum agendamento ainda</h2>
+      <p>Você ainda não fez nenhum agendamento. Que tal marcar um horário?</p>
+      <a href="/agendar" class="btn-primary">Agendar Agora</a>
+    </div>
+    <% } else { %>
+    <div class="appt-list">
+      <% appts.forEach(a => { %>
+      <%
+        const [y,m,d] = a.date.split('-');
+        const statusMap = { pending: 'Pendente', confirmed: 'Confirmado', done: 'Concluído', cancelled: 'Cancelado' };
+        const isPast = new Date(a.date) < new Date(new Date().setHours(0,0,0,0));
+      %>
+      <div class="appt-card status-<%= a.status %>">
+        <div class="appt-date">
+          <span class="appt-day"><%= d %></span>
+          <span class="appt-month"><%= ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][parseInt(m)-1] %></span>
+        </div>
+        <div class="appt-info">
+          <h3><%= a.service_name %></h3>
+          <p>⏰ <%= a.time %> · ⏱ <%= a.duration_minutes %>min · 💰 R$ <%= a.price.toFixed(2).replace('.',',') %></p>
+          <% if (a.notes) { %><p class="appt-notes">📝 <%= a.notes %></p><% } %>
+        </div>
+        <div class="appt-status">
+          <span class="status-badge"><%= statusMap[a.status] || a.status %></span>
+          <% if (a.status === 'pending' && !isPast) { %>
+          <form action="/agendamento/<%= a.id %>/cancelar" method="POST" onsubmit="return confirm('Cancelar este agendamento?')">
+            <button type="submit" class="btn-cancel-small">Cancelar</button>
+          </form>
+          <% } %>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

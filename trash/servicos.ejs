@@ -1,0 +1,76 @@
+<%- include('../partials/admin-header') %>
+<%- include('../partials/flash') %>
+
+<div class="admin-two-col">
+  <!-- Add service -->
+  <div class="admin-card">
+    <h2>Adicionar Serviço</h2>
+    <form action="/admin/servicos" method="POST" class="admin-form">
+      <div class="form-group">
+        <label>Nome do Serviço *</label>
+        <input type="text" name="name" placeholder="Ex: Corte + Barba" required>
+      </div>
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea name="description" rows="2" placeholder="Descrição breve..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Duração (minutos) *</label>
+          <input type="number" name="duration_minutes" min="15" step="15" value="30" required>
+        </div>
+        <div class="form-group">
+          <label>Preço (R$) *</label>
+          <input type="number" name="price" min="0" step="0.01" value="0" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">Adicionar Serviço</button>
+    </form>
+  </div>
+
+  <!-- Services list -->
+  <div class="admin-card">
+    <h2>Serviços Cadastrados</h2>
+    <% if (!services.length) { %>
+      <p class="empty-text">Nenhum serviço cadastrado.</p>
+    <% } %>
+    <% services.forEach(svc => { %>
+    <div class="svc-admin-item <%= svc.active ? '' : 'svc-inactive' %>">
+      <div class="svc-admin-info">
+        <strong><%= svc.name %></strong>
+        <span><%= svc.duration_minutes %>min · R$ <%= svc.price.toFixed(2).replace('.',',') %></span>
+        <% if (!svc.active) { %><span class="badge-inactive">Inativo</span><% } %>
+      </div>
+      <div class="svc-admin-actions">
+        <button class="btn-ghost-sm" onclick="toggleEdit(<%= svc.id %>)">Editar</button>
+        <form action="/admin/servicos/<%= svc.id %>/delete" method="POST" onsubmit="return confirm('Desativar este serviço?')">
+          <button type="submit" class="btn-delete-sm">🗑</button>
+        </form>
+      </div>
+      <!-- Inline edit form -->
+      <form action="/admin/servicos/<%= svc.id %>/edit" method="POST" class="edit-form" id="edit-<%= svc.id %>" style="display:none">
+        <div class="form-group"><label>Nome</label><input type="text" name="name" value="<%= svc.name %>" required></div>
+        <div class="form-group"><label>Descrição</label><textarea name="description"><%= svc.description || '' %></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Duração (min)</label><input type="number" name="duration_minutes" value="<%= svc.duration_minutes %>" min="15" step="15"></div>
+          <div class="form-group"><label>Preço</label><input type="number" name="price" value="<%= svc.price %>" step="0.01"></div>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" name="active" value="1" <%=svc.active?'checked':''%>> Ativo</label>
+        </div>
+        <button type="submit" class="btn-primary">Salvar</button>
+        <button type="button" class="btn-ghost-sm" onclick="toggleEdit(<%= svc.id %>)">Cancelar</button>
+      </form>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<script>
+function toggleEdit(id) {
+  const f = document.getElementById('edit-' + id);
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+}
+</script>
+
+<%- include('../partials/admin-footer') %>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/lucide.min.js"></script>
+</head>
+<body>
+<%- include('./partials/sidebar') %>
+<div class="admin-main">
+  <div class="admin-topbar">
+    <h1>Clientes Cadastrados</h1>
+    <div class="admin-topbar-right">
+      <span style="background:var(--green-dark);color:white;padding:.3rem .9rem;border-radius:20px;font-size:.8rem;font-weight:700;">
+        Total: <%= clients.length %> cliente<%= clients.length !== 1 ? 's' : '' %>
+      </span>
+    </div>
+  </div>
+  <div class="admin-content">
+    <%- include('../partials/flash') %>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);max-width:600px;">
+      <div class="stat-card">
+        <div class="stat-label">Total de Clientes</div>
+        <div class="stat-value"><%= clients.length %></div>
+        <div class="stat-sub">contas cadastradas</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Com Agendamentos</div>
+        <div class="stat-value"><%= clients.filter(c => c.total_appointments > 0).length %></div>
+        <div class="stat-sub">clientes ativos</div>
+      </div>
+      <div class="stat-card dark">
+        <div class="stat-label">Novos (últ. 30 dias)</div>
+        <div class="stat-value"><%= clients.filter(c => {
+          const d = new Date(c.created_at);
+          const thirtyAgo = new Date(); thirtyAgo.setDate(thirtyAgo.getDate()-30);
+          return d >= thirtyAgo;
+        }).length %></div>
+        <div class="stat-sub">cadastros recentes</div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h2><i data-lucide="users"></i> Lista de Clientes</h2>
+      </div>
+      <% if (!clients.length) { %>
+        <div class="admin-card-body" style="text-align:center;padding:3rem;color:#aaa;">
+          <p>Nenhum cliente cadastrado ainda.</p>
+        </div>
+      <% } else { %>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Nome</th><th>Email</th><th>Telefone</th><th>Agendamentos</th><th>Cadastro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% clients.forEach(c => { %>
+            <tr>
+              <td><span class="client-name"><%= c.name %></span></td>
+              <td style="font-size:.85rem;color:#666;"><%= c.email %></td>
+              <td class="client-phone">
+                <% if (c.phone) { %>
+                  <a href="https://wa.me/55<%= c.phone.replace(/\D/g,'') %>" target="_blank"><%= c.phone %></a>
+                <% } else { %>
+                  <span style="color:#ccc;">—</span>
+                <% } %>
+              </td>
+              <td>
+                <span class="badge <%= c.total_appointments > 0 ? 'badge-confirmed' : 'badge-inactive' %>">
+                  <%= c.total_appointments %> agendamento<%= c.total_appointments !== 1 ? 's' : '' %>
+                </span>
+              </td>
+              <td style="font-size:.82rem;color:#888;">
+                <%= new Date(c.created_at).toLocaleDateString('pt-BR') %>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</div>
+<script>lucide.createIcons({ attrs: { 'stroke-width': '1.5' } });</script>
+</body>
+</html>

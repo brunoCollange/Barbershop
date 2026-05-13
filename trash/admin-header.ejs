@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>Armazém <strong>Barbearia</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/admin" class="<%= title === 'Painel Admin' ? 'active' : '' %>">📊 Dashboard</a>
+      <a href="/admin/agendamentos" class="<%= title === 'Agendamentos' ? 'active' : '' %>">Agendamentos</a>
+      <a href="/admin/servicos" class="<%= title === 'Serviços' ? 'active' : '' %>">✂ Serviços</a>
+      <a href="/admin/disponibilidade" class="<%= title === 'Disponibilidade' ? 'active' : '' %>"> Disponibilidade</a>
+    </nav>
+    <div class="sidebar-footer">
+      <p><%= user.name %></p>
+      <form action="/logout" method="POST">
+        <button type="submit" class="btn-link-light">Sair</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="admin-content">
+    <div class="admin-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <h1 class="admin-page-title"><%= title %></h1>
+      <a href="/" class="btn-ghost-sm" target="_blank">Ver site →</a>
+    </div>
+    <div class="admin-main">

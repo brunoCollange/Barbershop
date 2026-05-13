@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= title %> | Barbearia
+  </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon"><img src="/logo.png">teste</span>
+        <span class="logo-text">Barbearia</span>
+      </a>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Início</a></li>
+        <li><a href="/agendar">Agendar</a></li>
+        <% if (typeof user !=='undefined' && user) { %>
+          <% if (user.role==='admin' ) { %>
+            <li><a href="/admin">Painel Admin</a></li>
+            <% } else { %>
+              <li><a href="/meus-agendamentos">Meus Agendamentos</a></li>
+              <% } %>
+                <li>
+                  <form action="/logout" method="POST" style="display:inline">
+                    <button type="submit" class="btn-link">Sair</button>
+                  </form>
+                </li>
+                <% } else { %>
+                  <li><a href="/login">Entrar</a></li>
+                  <li><a href="/agendar" class="btn-nav">Agendar Agora</a></li>
+                  <% } %>
+      </ul>
+    </div>
+  </nav>

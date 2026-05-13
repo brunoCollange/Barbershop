@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/lucide.min.js"></script>
+</head>
+<body>
+<%- include('./partials/sidebar') %>
+<div class="admin-main">
+  <div class="admin-topbar"><h1>Agendamentos</h1></div>
+  <div class="admin-content">
+    <%- include('../partials/flash') %>
+    <form class="filter-bar" method="GET">
+      <input type="date" name="date" class="form-control" value="<%= filters.date || '' %>">
+      <select name="status" class="form-control">
+        <option value="">Todos os status</option>
+        <option value="pending" <%= filters.status==='pending'?'selected':'' %>>Pendente</option>
+        <option value="confirmed" <%= filters.status==='confirmed'?'selected':'' %>>Confirmado</option>
+        <option value="done" <%= filters.status==='done'?'selected':'' %>>Concluído</option>
+        <option value="cancelled" <%= filters.status==='cancelled'?'selected':'' %>>Cancelado</option>
+      </select>
+      <button type="submit" class="btn btn-primary btn-sm">Filtrar</button>
+      <a href="/admin/agendamentos" class="btn btn-outline btn-sm">Limpar</a>
+    </form>
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h2>Lista de Agendamentos</h2>
+        <span style="font-size:.82rem;color:#888;"><%= appointments.length %> resultado(s)</span>
+      </div>
+      <% if (!appointments.length) { %>
+        <div class="admin-card-body" style="text-align:center;padding:3rem;color:#aaa;">
+          <p>Nenhum agendamento encontrado.</p>
+        </div>
+      <% } else { %>
+        <table class="admin-table">
+          <thead>
+            <tr><th>Data</th><th>Hora</th><th>Cliente</th><th>Contato</th><th>Status</th><th>Ações</th></tr>
+          </thead>
+          <tbody>
+            <% appointments.forEach(a => {
+              const [y,m,d]=a.date.split('-');
+              const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+              const statusMap={pending:'Pendente',confirmed:'Confirmado',done:'Concluído',cancelled:'Cancelado'};
+              const badgeMap={pending:'badge-pending',confirmed:'badge-confirmed',done:'badge-done',cancelled:'badge-cancelled'};
+            %>
+            <tr>
+              <td><%= d %>/<%= months[parseInt(m)-1] %>/<%= y %></td>
+              <td><span class="appt-time"><%= a.time %></span></td>
+              <td><span class="client-name"><%= a.client_name %></span></td>
+              <td class="client-phone">
+                <% if (a.client_phone) { %>
+                  <a href="https://wa.me/55<%= a.client_phone.replace(/\D/g,'') %>" target="_blank"><%= a.client_phone %></a>
+                <% } %>
+                <br><small style="color:#aaa;"><%= a.client_email %></small>
+              </td>
+              <td><span class="badge <%= badgeMap[a.status] %>"><%= statusMap[a.status]||a.status %></span></td>
+              <td>
+                <form action="/admin/agendamentos/<%= a.id %>/status" method="POST" style="display:flex;gap:.3rem;">
+                  <select name="status" class="form-control" style="padding:.25rem .5rem;font-size:.8rem;width:auto;">
+                    <option value="pending" <%= a.status==='pending'?'selected':'' %>>Pendente</option>
+                    <option value="confirmed" <%= a.status==='confirmed'?'selected':'' %>>Confirmado</option>
+                    <option value="done" <%= a.status==='done'?'selected':'' %>>Concluído</option>
+                    <option value="cancelled" <%= a.status==='cancelled'?'selected':'' %>>Cancelado</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">OK</button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</div>
+<script>lucide.createIcons({ attrs: { 'stroke-width': '1.5' } });</script>
+</body>
+</html>

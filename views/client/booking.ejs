@@ -1,0 +1,75 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/navbar') %>
+
+<div class="booking-page">
+  <div style="margin-bottom:2rem;">
+    <span class="section-label"><h2>Agendamento Online</h2></span>
+    <h1>Reservar Horário</h1>
+    <p style="color:#666;margin-top:.5rem;">Olá, <strong><%= user.name %></strong>! Escolha a data e o horário desejado.</p>
+    <p style="color:#888;font-size:.82rem;margin-top:.3rem;">⚠ Limite de 2 agendamentos ativos por mês por cliente.</p>
+  </div>
+
+  <%- include('../partials/flash') %>
+
+  <form action="/agendar" method="POST" id="booking-form">
+    <input type="hidden" name="service_id" value="1">
+
+    <div class="booking-steps" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+
+      <!-- STEP 1: Calendar -->
+      <div class="step-card active" id="step-calendar">
+        <div class="step-label">Passo 1</div>
+        <h3>Escolha a data</h3>
+        <div class="mini-calendar">
+          <div class="calendar-nav">
+            <button type="button" id="cal-prev">‹</button>
+            <span class="calendar-month" id="cal-month">Carregando...</span>
+            <button type="button" id="cal-next">›</button>
+          </div>
+          <div class="calendar-grid" id="cal-grid"></div>
+          <div id="selected-date-label" style="margin-top:.75rem;font-size:.82rem;color:var(--green-mid);font-weight:700;min-height:1.2em;"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Slots -->
+      <div class="step-card" id="step-slots">
+        <div class="step-label">Passo 2</div>
+        <h3>Escolha o horário</h3>
+        <div class="slots-grid" id="slots-grid">
+          <p style="color:#999;font-size:.85rem;grid-column:1/-1;">Selecione uma data primeiro.</p>
+        </div>
+      </div>
+
+      <!-- STEP 3: Confirm -->
+      <div class="step-card" id="step-confirm">
+        <div class="step-label">Passo 3 — Confirmação</div>
+        <h3>Revise e confirme</h3>
+        <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.5rem;">
+          <div style="background:var(--beige);padding:1rem;border-radius:6px;">
+            <div style="font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem;">Data</div>
+            <div id="confirm-date" style="font-weight:700;color:var(--green-dark);font-size:1.05rem;">—</div>
+          </div>
+          <div style="background:var(--beige);padding:1rem;border-radius:6px;">
+            <div style="font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem;">Horário</div>
+            <div id="confirm-time" style="font-weight:700;color:var(--green-dark);font-size:1.05rem;">—</div>
+          </div>
+          <div style="background:#fffbf0;border:1px solid var(--gold);border-radius:6px;padding:.85rem 1rem;font-size:.82rem;color:#7a5c00;">
+            O serviço e valor são combinados diretamente com o barbeiro no dia.
+          </div>
+        </div>
+        <input type="hidden" name="date" id="hidden-date">
+        <input type="hidden" name="time" id="hidden-time">
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:1rem;">
+          Confirmar Agendamento
+        </button>
+      </div>
+
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>
+<script src="/js/booking.js"></script>
+</body>
+</html>

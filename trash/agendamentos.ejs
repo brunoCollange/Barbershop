@@ -1,0 +1,71 @@
+<%- include('../partials/admin-header') %>
+<%- include('../partials/flash') %>
+
+<div class="admin-section">
+  <form action="/admin/agendamentos" method="GET" class="filter-bar">
+    <input type="date" name="date" value="<%= filters.date || '' %>">
+    <select name="status">
+      <option value="">Todos os status</option>
+      <option value="pending" <%=filters.status==='pending'?'selected':''%>>Pendente</option>
+      <option value="confirmed" <%=filters.status==='confirmed'?'selected':''%>>Confirmado</option>
+      <option value="done" <%=filters.status==='done'?'selected':''%>>Concluído</option>
+      <option value="cancelled" <%=filters.status==='cancelled'?'selected':''%>>Cancelado</option>
+    </select>
+    <button type="submit" class="btn-primary">Filtrar</button>
+    <a href="/admin/agendamentos" class="btn-ghost-sm">Limpar</a>
+  </form>
+
+  <% if (!appts.length) { %>
+    <div class="empty-admin"><p>Nenhum agendamento encontrado.</p></div>
+  <% } else { %>
+  <div class="appt-table-wrap">
+    <table class="appt-table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Horário</th>
+          <th>Cliente</th>
+          <th>Telefone</th>
+          <th>Serviço</th>
+          <th>Valor</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% appts.forEach(a => { %>
+        <%
+          const [y,m,d] = a.date.split('-');
+          const sMap = {pending:'Pendente',confirmed:'Confirmado',done:'Concluído',cancelled:'Cancelado'};
+        %>
+        <tr class="row-status-<%= a.status %>">
+          <td><%= d %>/<%= m %>/<%= y %></td>
+          <td><%= a.time %></td>
+          <td><%= a.client_name %></td>
+          <td><a href="https://wa.me/55<%= a.client_phone.replace(/\D/g,'') %>" target="_blank">📱 <%= a.client_phone %></a></td>
+          <td><%= a.service_name %></td>
+          <td>R$ <%= a.price.toFixed(2).replace('.',',') %></td>
+          <td><span class="status-badge status-<%= a.status %>"><%= sMap[a.status] || a.status %></span></td>
+          <td class="actions-cell">
+            <form action="/admin/agendamentos/<%= a.id %>/status" method="POST" class="inline-form">
+              <select name="status" onchange="this.form.submit()" title="Alterar status">
+                <option value="pending" <%=a.status==='pending'?'selected':''%>>Pendente</option>
+                <option value="confirmed" <%=a.status==='confirmed'?'selected':''%>>Confirmado</option>
+                <option value="done" <%=a.status==='done'?'selected':''%>>Concluído</option>
+                <option value="cancelled" <%=a.status==='cancelled'?'selected':''%>>Cancelado</option>
+              </select>
+            </form>
+            <form action="/admin/agendamentos/<%= a.id %>/delete" method="POST" onsubmit="return confirm('Excluir este agendamento?')">
+              <button type="submit" class="btn-delete-sm">🗑</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-count"><%= appts.length %> agendamento(s) encontrado(s)</p>
+  <% } %>
+</div>
+
+<%- include('../partials/admin-footer') %>

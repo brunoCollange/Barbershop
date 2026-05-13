@@ -1,0 +1,33 @@
+<aside class="admin-sidebar">
+  <div class="sidebar-brand">
+    <h2>Armazém<br>Barbearia</h2>
+    <p>Painel Admin</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Principal</div>
+    <a href="/admin" class="<%= locals.title && title.includes('Dashboard') ? 'active' : '' %>">
+      <span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> <span>Dashboard</span>
+    </a>
+    <a href="/admin/agendamentos" class="<%= locals.title && title.includes('Agendamentos') ? 'active' : '' %>">
+      <span class="nav-icon"><i data-lucide="calendar"></i></span> <span>Agendamentos</span>
+    </a>
+    <a href="/admin/clientes" class="<%= locals.title && title.includes('Clientes') ? 'active' : '' %>">
+      <span class="nav-icon"><i data-lucide="users"></i></span> <span>Clientes</span>
+    </a>
+
+    <div class="sidebar-section-label">Configurações</div>
+    <a href="/admin/servicos" class="<%= locals.title && title.includes('Serviços') ? 'active' : '' %>">
+      <span class="nav-icon"><i data-lucide="scissors"></i></span> <span>Serviços</span>
+    </a>
+    <a href="/admin/disponibilidade" class="<%= locals.title && title.includes('Disponibilidade') ? 'active' : '' %>">
+      <span class="nav-icon"><i data-lucide="clock"></i></span> <span>Disponibilidade</span>
+    </a>
+    <a href="/admin/bloqueios" class="<%= locals.title && title.includes('Bloqueadas') ? 'active' : '' %>">
+      <span class="nav-icon"><i data-lucide="ban"></i></span> <span>Datas Bloqueadas</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/" target="_blank"><span><i data-lucide="globe"></i></span> <span>Ver Site</span></a>
+    <a href="/logout" style="margin-top:.5rem;"><span><i data-lucide="log-out"></i></span> <span>Sair</span></a>
+  </div>
+</aside>

@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+
+  <body>
+    <div class="form-page">
+      <div class="form-card">
+        <div class="form-logo">
+          <div class="brand-logo-img" style="margin: 0 auto; width: 100px; height: 100px;">
+            <img src="/logo.png" alt="Armazém Barbearia">
+          </div><br>
+          <h2>Armazém Barbearia</h2>
+          <p>Entre para agendar seu horário</p>
+        </div>
+
+        <%- include('../partials/flash') %>
+
+          <form action="/login" method="POST">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="seu@email.com" required
+                autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Senha</label>
+              <input type="password" name="password" class="form-control" placeholder="••••••" required
+                autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:.9rem;">
+              Entrar
+            </button>
+          </form>
+
+          <div class="form-divider">ou</div>
+
+          <div class="form-footer">
+            Não tem conta? <a href="/cadastro">Criar conta grátis</a>
+          </div>
+          <div class="form-footer" style="margin-top:.5rem;">
+            <a href="/">← Voltar ao site</a>
+          </div>
+      </div>
+    </div>
+  </body>
+
+  </html>

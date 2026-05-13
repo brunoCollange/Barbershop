@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<main class="page-main auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">✂</div>
+    <h1>Criar Conta</h1>
+    <p>Cadastre-se para gerenciar seus agendamentos</p>
+    <%- include('../partials/flash') %>
+    <form action="/cadastro" method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" name="name" placeholder="Seu nome completo" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="seu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" name="phone" placeholder="(19) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" name="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label>Confirmar Senha</label>
+        <input type="password" name="confirm_password" placeholder="Repita a senha" required>
+      </div>
+      <button type="submit" class="btn-primary btn-block">Criar Conta</button>
+    </form>
+    <p class="auth-link">Já tem conta? <a href="/login">Entrar</a></p>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

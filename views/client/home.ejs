@@ -1,0 +1,216 @@
+<%- include('../partials/head') %>
+
+  <body>
+    <%- include('../partials/navbar') %>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+          <div class="hero-badge">Desde sempre com tradição</div>
+          <h1>Armazém<br><em>Barbearia</em></h1>
+          <div class="hero-divider"><span><i data-lucide="scissors"></i></span></div>
+          <p>Cortes clássicos, barba impecável e uma experiência única.<br>Agende online e chegue com estilo.</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <% if (user) { %>
+              <a href="/agendar" class="btn btn-primary">Agendar Horário</a>
+              <a href="/meus-agendamentos" class="btn btn-outline">Meus Agendamentos</a>
+              <% } else { %>
+                <a href="/cadastro" class="btn btn-primary"><i data-lucide="scissors"></i> Criar Conta e Agendar</a>
+                <a href="/login" class="btn btn-outline">Já tenho conta</a>
+                <% } %>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLASH MESSAGES -->
+      <div style="max-width:860px;margin:1.5rem auto;padding:0 2rem;">
+        <%- include('../partials/flash') %>
+      </div>
+
+      <!-- SERVICES -->
+      <section class="section services-section" id="servicos">
+        <div class="section-header">
+          <span class="section-label">O que oferecemos</span>
+          <h2 class="section-title">Nossos Serviços</h2>
+          <div class="section-divider"><span><i data-lucide="scissors"></i></span></div>
+        </div>
+        <div class="services-grid">
+          <% services.forEach((s, i)=> { %>
+            <div class="service-card">
+              <h3 class="service-name">
+                <%= s.name %>
+              </h3>
+              <p class="service-desc">
+                <%= s.description || '' %>
+              </p>
+              <div class="service-meta">
+                <span class="service-price">R$ <%= parseFloat(s.price).toFixed(2).replace('.',',') %></span>
+                <span class="service-duration"><i data-lucide="clock"></i> <%= s.duration_minutes %> min</span>
+              </div>
+            </div>
+            <% }) %>
+        </div>
+        <div style="text-align:center;margin-top:3rem;">
+          <% if (user) { %>
+            <a href="/agendar" class="btn btn-green">Agendar Agora</a>
+            <% } else { %>
+              <a href="/cadastro" class="btn btn-green">Criar Conta para Agendar</a>
+              <% } %>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+        <section style="background:var(--beige-dark);padding:4rem 2rem;">
+          <div class="section-header">
+            <span class="section-label">Como funciona</span>
+            <h2 class="section-title">Simples e rápido</h2>
+            <div class="section-divider"><span><i data-lucide="sparkles"></i></span></div>
+          </div>
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;max-width:900px;margin:0 auto;text-align:center;">
+            <div>
+              <div style="margin-bottom:1rem;"><i data-lucide="user" style="width:3.5rem;height:3.5rem;stroke-width:1.2;"></i></div>
+              <h3 style="font-size:1.1rem;color:var(--green-dark);margin-bottom:.5rem;">1. Crie sua conta</h3>
+              <p style="font-size:.88rem;color:#666;line-height:1.6;">Cadastro rápido com seu email e telefone.</p>
+            </div>
+            <div>
+              <div style="margin-bottom:1rem;"><i data-lucide="calendar" style="width:3.5rem;height:3.5rem;stroke-width:1.2;"></i></div>
+              <h3 style="font-size:1.1rem;color:var(--green-dark);margin-bottom:.5rem;">2. Escolha o dia e hora</h3>
+              <p style="font-size:.88rem;color:#666;line-height:1.6;">Calendário com dias e horários disponíveis em
+                tempo real.</p>
+            </div>
+            <div>
+              <div style="margin-bottom:1rem;"><i data-lucide="scissors" style="width:3.5rem;height:3.5rem;stroke-width:1.2;"></i></div>
+              <h3 style="font-size:1.1rem;color:var(--green-dark);margin-bottom:.5rem;">3. Apareça e aproveite</h3>
+              <p style="font-size:.88rem;color:#666;line-height:1.6;">Pronto! Seu horário está garantido.</p>
+            </div>
+          </div>
+        </section>
+
+          <!-- INSTAGRAM BANNER -->
+          <section id="instagram"
+            style="background:var(--green-dark);padding:5rem 2rem;position:relative;overflow:hidden;">
+
+            <!-- decorative background pattern -->
+            <div
+              style="position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 1px,transparent 22px);pointer-events:none;">
+            </div>
+            <!-- decorative circles -->
+            <div
+              style="position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(201,168,76,.12);pointer-events:none;">
+            </div>
+            <div
+              style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(201,168,76,.1);pointer-events:none;">
+            </div>
+            <div
+              style="position:absolute;bottom:-60px;left:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(201,168,76,.08);pointer-events:none;">
+            </div>
+
+            <div style="max-width:900px;margin:0 auto;position:relative;z-index:1;">
+
+              <!-- top label -->
+              <div style="text-align:center;margin-bottom:3rem;">
+                <span
+                  style="font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.75rem;">Siga
+                  nossas redes</span>
+                <h2
+                  style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--beige);line-height:1.2;">
+                  Acompanhe nosso<br><em style="color:var(--gold-light);">trabalho no Instagram</em>
+                </h2>
+                <div style="display:flex;align-items:center;gap:1rem;justify-content:center;margin-top:1rem;">
+                  <div
+                    style="flex:1;max-width:60px;height:1px;background:linear-gradient(to right,transparent,var(--gold));">
+                  </div>
+                  <span style="color:var(--gold);font-size:.85rem;"><i data-lucide="camera"></i></span>
+                  <div
+                    style="flex:1;max-width:60px;height:1px;background:linear-gradient(to left,transparent,var(--gold));">
+                  </div>
+                </div>
+              </div>
+
+              <!-- main banner card -->
+              <a href="https://instagram.com/armazembarbeariaa" target="_blank" rel="noopener"
+                style="display:block;text-decoration:none;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4);transition:transform .3s,box-shadow .3s;"
+                onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 28px 70px rgba(0,0,0,0.5)'"
+                onmouseout="this.style.transform='';this.style.boxShadow='0 20px 60px rgba(0,0,0,0.4)'">
+
+                <!-- instagram gradient header -->
+                <div
+                  style="background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:1.25rem;">
+                    <!-- instagram logo -->
+                    <div
+                      style="width:56px;height:56px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#f09433" />
+                            <stop offset="25%" stop-color="#e6683c" />
+                            <stop offset="50%" stop-color="#dc2743" />
+                            <stop offset="75%" stop-color="#cc2366" />
+                            <stop offset="100%" stop-color="#bc1888" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#ig-grad)" stroke-width="2"
+                          fill="none" />
+                        <circle cx="12" cy="12" r="4" stroke="url(#ig-grad)" stroke-width="2" fill="none" />
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig-grad)" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div style="color:white;font-weight:700;font-size:1.2rem;letter-spacing:.01em;">@armazembarbeariaa
+                      </div>
+                      <div style="color:rgba(255,255,255,.8);font-size:.85rem;margin-top:.1rem;">Armazém Barbearia •
+                        Instagram</div>
+                    </div>
+                  </div>
+                  <div
+                    style="background:white;color:#dc2743;font-weight:700;font-size:.85rem;padding:.55rem 1.4rem;border-radius:30px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+                    Seguir →
+                  </div>
+                </div>
+
+                <!-- content area -->
+                <div
+                  style="background:white;padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
+                  <div style="flex:1;min-width:220px;">
+                    <p style="color:#333;font-size:1rem;line-height:1.7;margin-bottom:1.25rem;">
+                      Cortes, barbas e o melhor da barbearia clássica. Veja nossos trabalhos, dicas e novidades direto
+                      no Instagram.
+                    </p>
+                  </div>
+
+                  <!-- photo grid (decorative) -->
+                  <div
+                    style="display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:4px;flex-shrink:0;">
+                    <% const gradients=[ 'linear-gradient(135deg,#2c4a2e,#5a8a5c)'
+                      , 'linear-gradient(135deg,#3d6b40,#c9a84c)' , 'linear-gradient(135deg,#1a2e1b,#3d6b40)'
+                      , 'linear-gradient(135deg,#c9a84c,#7a5c3a)' , 'linear-gradient(135deg,#5a8a5c,#2c4a2e)'
+                      , 'linear-gradient(135deg,#7a5c3a,#c9a84c)' ]; %>
+                      <% const icons2=['scissors','scissors','scissors','sparkles','scissors','scissors']; %>
+                        <% for(let i=0;i<6;i++) { %>
+                          <div
+                            style="border-radius:6px;background:<%= gradients[i] %>;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);">
+                            <i data-lucide="<%= icons2[i] %>" style="width:20px;height:20px;stroke-width:1.5;"></i>
+                          </div>
+                          <% } %>
+                  </div>
+                </div>
+
+                <!-- bottom bar -->
+                <div
+                  style="background:linear-gradient(90deg,var(--green-dark),var(--green-mid));padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:center;gap:.75rem;">
+                  <span style="color:var(--gold-light);font-size:.85rem;font-weight:600;letter-spacing:.04em;">Ver
+                    perfil completo e todas as fotos</span>
+                  <span style="color:var(--gold);font-size:1rem;">→</span>
+                </div>
+              </a>
+
+            </div>
+          </section>
+
+          <%- include('../partials/footer') %>
+  </body>
+
+  </html>

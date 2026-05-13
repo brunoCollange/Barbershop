@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/lucide.min.js"></script>
+</head>
+<body>
+<%- include('./partials/sidebar') %>
+
+<!-- MODAL -->
+<div id="remove-modal" style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;">
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(2px);" onclick="closeModal()"></div>
+  <div style="position:relative;background:white;border-radius:10px;padding:2rem;max-width:380px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.25);border-top:4px solid #c0392b;text-align:center;">
+    <div style="margin-bottom:.75rem;"><i data-lucide="ban" style="width:2.5rem;height:2.5rem;stroke-width:1.5;color:#c0392b;"></i></div>
+    <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);font-size:1.2rem;margin-bottom:.5rem;">Remover Bloqueio</h3>
+    <p style="color:#666;font-size:.88rem;line-height:1.6;margin-bottom:1.75rem;">Deseja remover o bloqueio desta data? Ela voltará a aparecer no calendário.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;">
+      <button onclick="closeModal()" style="padding:.6rem 1.5rem;border:1.5px solid #ddd;border-radius:4px;background:white;color:#666;font-weight:700;font-size:.82rem;cursor:pointer;text-transform:uppercase;letter-spacing:.05em;">
+        Manter
+      </button>
+      <form id="remove-form" method="POST">
+        <button type="submit" style="padding:.6rem 1.5rem;border:none;border-radius:4px;background:#c0392b;color:white;font-weight:700;font-size:.82rem;cursor:pointer;text-transform:uppercase;letter-spacing:.05em;">
+          Sim, Remover
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="admin-main">
+  <div class="admin-topbar"><h1>Datas Bloqueadas</h1></div>
+  <div class="admin-content">
+    <%- include('../partials/flash') %>
+
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:start;">
+      <div class="admin-card">
+        <div class="admin-card-header"><h2><i data-lucide="ban"></i> Bloquear Data</h2></div>
+        <div class="admin-card-body">
+          <form action="/admin/bloqueios" method="POST">
+            <div class="form-group">
+              <label class="form-label">Data *</label>
+              <input type="date" name="date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Motivo</label>
+              <input type="text" name="reason" class="form-control" placeholder="Ex: Feriado, Férias...">
+            </div>
+            <button type="submit" class="btn btn-primary">Bloquear</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header"><h2>Datas Bloqueadas</h2></div>
+        <% if (!blocked.length) { %>
+          <div class="admin-card-body" style="text-align:center;color:#aaa;padding:2rem;">
+            <p>Nenhuma data bloqueada.</p>
+          </div>
+        <% } else { %>
+          <table class="admin-table">
+            <thead><tr><th>Data</th><th>Motivo</th><th>Ação</th></tr></thead>
+            <tbody>
+              <% blocked.forEach(b => {
+                const [y,m,d] = b.date.split('-');
+                const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+              %>
+              <tr>
+                <td><strong><%= d %>/<%= months[parseInt(m)-1] %>/<%= y %></strong></td>
+                <td><%= b.reason || '—' %></td>
+                <td>
+                  <button onclick="openModal('/admin/bloqueios/<%= b.id %>/delete')"
+                    class="btn btn-danger btn-sm">Remover</button>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>lucide.createIcons({ attrs: { 'stroke-width': '1.5' } });
+function openModal(action) {
+  document.getElementById('remove-form').action = action;
+  const modal = document.getElementById('remove-modal');
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('remove-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

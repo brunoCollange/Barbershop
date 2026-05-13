@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <div class="brand-logo-img">
+      <img src="/logo.png" alt="Armazém Barbearia">
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">Armazém</span>
+      <span class="brand-sub">Barbearia</span>
+    </div>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="/#servicos">Serviços</a></li>
+    <li><a href="/#instagram">Instagram</a></li>
+    <% if (user) { %>
+      <li><a href="/agendar">Agendar</a></li>
+      <li><a href="/meus-agendamentos">Meus Agendamentos</a></li>
+      <li><a href="/logout">Sair</a></li>
+    <% } else { %>
+      <li><a href="/login">Entrar</a></li>
+      <li><a href="/cadastro" class="btn-nav">Criar Conta</a></li>
+    <% } %>
+  </ul>
+</nav>
