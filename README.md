@@ -1,4 +1,4 @@
-# Armazém Barbearia — Sistema de Agendamentoss
+# Armazém Barbearia — Sistema de Agendamentos
 
 Sistema completo de agendamentos online para barbearia. Tema vintage verde escuro e bege, 100% offline (sem dependências de CDN externo).
 
